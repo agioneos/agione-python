@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agione"
+dynamic = ["version"]
+description = "Official Python SDK for AGI One Realtime voice: async client, client secrets, LiveKit and Pipecat integrations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AGI One" }]
+keywords = ["agione", "voice", "realtime", "speech-to-speech", "websocket", "livekit", "pipecat"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Typing :: Typed",
+]
+dependencies = ["websockets>=13"]
+
+[project.optional-dependencies]
+livekit = ["livekit-agents>=1.9", "livekit-plugins-openai>=1.9"]
+pipecat = ["pipecat-ai[openai]>=1.18,<2"]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://realtime.agioneos.com/"
+Documentation = "https://realtime.agioneos.com/docs"
+Console = "https://realtime.agioneos.com/console"
+
+[tool.hatch.version]
+path = "src/agione/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agione"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/agione", "tests", "examples", "README.md", "README.zh-CN.md", "LICENSE", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
